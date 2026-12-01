@@ -4,41 +4,34 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 public class Main{
-    Product[] prods = new Product[2000000];
-    int count = 0; 
+    ArrayList<Transaction> rows = new ArrayList<>(); // every product row from the file, grows as needed
 
 
-    public Product[] reader(){
-        
+    public ArrayList<Transaction> reader(){
+
         try (BufferedReader br = new BufferedReader(new FileReader("data/online_retail.csv"))) {
             String line; //each line read
             br.readLine(); //skip a line due to names
             while ((line = br.readLine()) != null) { // run while the line of file not null
-                
+
                 String[] oneRow = parseLine(line); //turn the row into an array of data
 
                 String code = oneRow[1].trim().toUpperCase(); // store code, and make sure its in same format for feasabilty
-               
+
                 if (Character.isDigit(code.charAt(0))){ //make sure we're dealing with a product
 
-                    Product p = find(code); // new object with the code created
+                    int quantity = Integer.parseInt(oneRow[3].trim());   // Quantity column
+                    double price = Double.parseDouble(oneRow[5].trim()); // UnitPrice column
 
-                    if (p == null){ // if an object with that code is not found...
-
-                        p = new Product (code, oneRow[2].trim(), 0); // add it to the array of products with the data from oneRow, make sure description is trimmed for feasability
-                        prods[count] = p; 
-                        count++; //incriment should we store a new product
-                    } 
-
-                    //p.stock += Integer.parseInt(oneRow[3]);
+                    Transaction t = new Transaction(oneRow[0].trim(), code, oneRow[2].trim(), quantity, price);
+                    rows.add(t); // add to the end of the list
                 }
             }
         } catch (IOException e) {
             System.out.println("Couldn't read file: " + e.getMessage());
-}       
-    //System.out.println (counter); 
+        }
 
-        return prods; 
+        return rows;
     }
 
     // Splits one CSV line into its fields.
@@ -80,16 +73,6 @@ public class Main{
         return fields.toArray(new String[0]);
     }
 
-    Product find (String code){
-
-        for (int i = 0; i < count; i++){
-            if (prods[i].getCode().equals(code)){
-                return prods[i];
-            }
-        }
-        return null; 
-    }
-
     public void menu(){
 
         System.out.println ("Welcome to the Tuff Warehouse Manager! Please select which data structure you'd like to use!"); 
@@ -99,10 +82,12 @@ public class Main{
 
         public static void main (String[] args){
             Main m = new Main(); 
-            Product[] p = m.reader(); 
+            ArrayList<Transaction> rows = m.reader();
 
-            for (int i = 0; i < p.length; i++){
-                System.out.println (p[i].toTable()); 
+            System.out.println ("Loaded " + rows.size() + " rows");
+            for (int i = 0; i < 5; i++){ // print the first 5 as a check
+                Transaction t = rows.get(i);
+                System.out.println(t.toTable());
             }
         }
 

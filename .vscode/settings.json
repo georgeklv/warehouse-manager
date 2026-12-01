@@ -1,0 +1,6 @@
+{
+    "code-runner.executorMap": {
+        "java": "cd \"$workspaceRoot\" && javac *.java && java Main"
+    },
+    "code-runner.fileDirectoryAsCwd": true
+}
