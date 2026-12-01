@@ -103,16 +103,16 @@ public class Main{
         return fields.toArray(new String[0]);
     }
 
-    public void menu(){
+    public void mainMenu(){
 
         System.out.println ("Welcome to the Tuff Warehouse Manager! Please select which data structure you'd like to use!"); 
         System.out.println ("Great choice!"); 
     }
 
-
         public static void main (String[] args){
             Main m = new Main();
             ArrayList<Transaction> rows = m.reader();
+            ArrayList<Product> convertToProduct = new ArrayList<>(); // new arrayList to convert to product
             ArrayList<Product> products = m.buildProducts(rows);
             System.out.println("loaded " + rows.size() + " rows, " + products.size() + " products");
 
@@ -123,6 +123,7 @@ public class Main{
             for (Product p : products){
                 index.insert(p);
             }
+
             for (Transaction t : rows){
                 index.updateStock(t.getCode(), -t.getQuantity()); //sold 6 -> stock goes down 6, returned 6 -> up 6
             }
@@ -147,9 +148,16 @@ public class Main{
             }
 
             System.out.println("delete 85123A: " + index.delete("85123A") + ", again: " + index.delete("85123A") + ", size now: " + index.size());
+
+
+            for (Transaction t : rows){ //convert the transactions to products for easy use
+                convertToProduct.add(new Product(t.getInvoiceNo() + "-" + t.getCode(), t.getDescription(), t.getQuantity()));
+                
+                }
+            }
         }
 
-}
+
 
 
 
