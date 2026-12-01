@@ -2,6 +2,8 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Random;
 
 public class Main{
     ArrayList<Transaction> rows = new ArrayList<>(); // every product row from the file, grows as needed
@@ -32,6 +34,34 @@ public class Main{
         }
 
         return rows;
+    }
+
+    //turns every row into one product per stock code, with a synthetic starting stock
+    //starting stock = units sold over the year + random buffer (0-200)
+    //so after replaying the sales, each product ends up near its buffer
+    public ArrayList<Product> buildProducts(ArrayList<Transaction> rows){
+        HashMap<String, Product> seen = new HashMap<>(); //code -> product, to spot repeat codes fast
+        ArrayList<Product> products = new ArrayList<>(); //result, in the order codes first appear
+
+        //one pass: create each product once, and total up its units sold in the stock field
+        for (Transaction t : rows){
+            Product p = seen.get(t.getCode());
+            if (p == null){ //first time seeing this code
+                p = new Product(t.getCode(), t.getDescription(), 0);
+                seen.put(t.getCode(), p);
+                products.add(p);
+            }
+            p.setStock(p.getStock() + t.getQuantity()); //positive = sold, negative = returned
+        }
+
+        //turn "units sold" into a starting stock
+        Random rng = new Random(42); //fixed seed so every run gives the same numbers
+        for (Product p : products){
+            int sold = Math.max(0, p.getStock()); //more returns than sales counts as 0
+            p.setStock(sold + rng.nextInt(201)); //nextInt(201) gives 0 to 200
+        }
+
+        return products;
     }
 
     // Splits one CSV line into its fields.
@@ -81,14 +111,42 @@ public class Main{
 
 
         public static void main (String[] args){
-            Main m = new Main(); 
+            Main m = new Main();
             ArrayList<Transaction> rows = m.reader();
+            ArrayList<Product> products = m.buildProducts(rows);
+            System.out.println("loaded " + rows.size() + " rows, " + products.size() + " products");
 
-            System.out.println ("Loaded " + rows.size() + " rows");
-            for (int i = 0; i < 5; i++){ // print the first 5 as a check
-                Transaction t = rows.get(i);
-                System.out.println(t.toTable());
+            //swap this one line to test another structure, e.g. new AVLIndex() or new SortedArrayIndex()
+            ProductIndex index = new HashMapIndex();
+
+            //fill the index, then replay every row as a stock movement
+            for (Product p : products){
+                index.insert(p);
             }
+            for (Transaction t : rows){
+                index.updateStock(t.getCode(), -t.getQuantity()); //sold 6 -> stock goes down 6, returned 6 -> up 6
+            }
+
+            //quick check: every structure must print exactly the same thing here
+            System.out.println("size: " + index.size());
+
+            Product found = index.get("85123A");
+            System.out.println("get 85123A: " + (found == null ? "not found" : found.toTable()));
+            System.out.println("get NOPE: " + index.get("NOPE")); //should print null
+
+            ArrayList<Product> inRange = index.range("22720", "22729");
+            System.out.println("range 22720-22729: " + inRange.size() + " products");
+            for (Product p : inRange){
+                System.out.println("  " + p.toTable());
+            }
+
+            ArrayList<Product> low = index.lowStock(5);
+            System.out.println("lowStock < 5: " + low.size() + " products, first 5:");
+            for (int i = 0; i < 5 && i < low.size(); i++){
+                System.out.println("  " + low.get(i).toTable());
+            }
+
+            System.out.println("delete 85123A: " + index.delete("85123A") + ", again: " + index.delete("85123A") + ", size now: " + index.size());
         }
 
 }
