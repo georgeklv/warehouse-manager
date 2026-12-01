@@ -30,7 +30,7 @@ public class Main{
                         count++; //incriment should we store a new product
                     } 
 
-                    p.stock += Integer.parseInt(oneRow[3]);
+                    //p.stock += Integer.parseInt(oneRow[3]);
                 }
             }
         } catch (IOException e) {
@@ -88,6 +88,12 @@ public class Main{
             }
         }
         return null; 
+    }
+
+    public void menu(){
+
+        System.out.println ("Welcome to the Tuff Warehouse Manager! Please select which data structure you'd like to use!"); 
+        System.out.println ("Great choice!"); 
     }
 
 
