@@ -61,11 +61,14 @@ class BSTMap
       # and the right child otherwise; and p becomes the parent of c
     */
     protected void makeChild(Node p, Node c, boolean isLeft) {
-        if (p != null) {
-            if (isLeft) p.left = c;
-            else p.right = c;
+        if (p != null) { 
+            if (isLeft) //check which child is c, then make the respective child index of p to be c
+                p.left = c;
+            else 
+                p.right = c;
         }
-        if (c != null) c.parent = p;
+        if (c != null) 
+            c.parent = p; //make the parent node of c be p
     }
 
     /*
@@ -142,7 +145,7 @@ class BSTMap
     protected Node eraseNode(String k) {
         Node w = findNode(k);
 
-        if (w != null && w.key.equals(k)) //if the node exists and is found in the map (it exists)
+        if (w != null && w.key.equals(k)) //if the node exists and is found in the map (it exists in the tree)
         {
             if (w.right != null && w.left != null) // the node has left and right childs
             {
@@ -168,8 +171,8 @@ class BSTMap
     public Node youngestAncestorType(Node w, boolean check_left) {
         if (w == null) return null;
         Node z = w;
-        Node x = z.parent;
-        while ((x != null && ((check_left ? x.left : x.right) == z))) {
+        Node x = z.parent; // make x be the parent of z
+        while ((x != null && ((check_left ? x.left : x.right) == z))) { 
             z = x;
             x = x.parent;
         }
@@ -320,6 +323,7 @@ class AVLTreeMap extends BSTMap {
       # INPUT: a node w
       # POSTCONDITION: every unbalanced ancestor of w is rebalanced; heights fixed
     */
+   //walks from w up toward the root, fixing heights and rotating wherever the AVL rule is broken
     private void rebalanceAncestors(Node w) {
         Node x;
         int old_height;
@@ -329,11 +333,11 @@ class AVLTreeMap extends BSTMap {
             if (balanced(w))
                 resetHeight(w);
             else {
-                w = rebalance(w);
+                w = rebalance(w); //rotate, w is now at the top of the subtree
                 if (x == null)
-                    root = w;
+                    root = w; // update the new root
             }
-            w = (old_height == height(w)) ? null : x;
+            w = (old_height == height(w)) ? null : x; //early exit: if this subtree's height didn't change, nothing above it can be affected, so stop
         }
     }
 
@@ -401,23 +405,25 @@ public class AVLIndex implements ProductIndex {
     }
 
     @Override
-    public ArrayList<Product> range(String fromCode, String toCode){
+    public ArrayList<Product> range(String fromCode, String toCode){ //inclusive ranges
         ArrayList<Product> result = new ArrayList<>();
         rangeAux(tree.root, fromCode, toCode, result);
         return result; //already sorted by code, no sort needed
     }
 
-    //in-order walk (left, node, right) that skips subtrees that can't hold codes in [from, to]
+    //in-order traversal (left, parent , right) that skips subtrees that can't hold codes in the range: [from, to]
     //only visits about log n nodes plus the k matches: O(log n + k)
+    
     private void rangeAux(BSTMap.Node w, String from, String to, ArrayList<Product> result){
-        if (w == null) return;
+        if (w == null) 
+            return;
 
-        //left subtree has smaller codes, only worth visiting if this code is bigger than from
+        //left subtree has smaller codes, only worth visiting if this code is bigger than 'from'
         if (w.key.compareTo(from) > 0){
             rangeAux(w.left, from, to, result);
         }
         //this node: keep it if from <= code <= to
-        if (w.key.compareTo(from) >= 0 && w.key.compareTo(to) <= 0){
+        if (w.key.compareTo(from) >= 0 && w.key.compareTo(to) <= 0){ 
             result.add(w.value);
         }
         //right subtree has bigger codes, only worth visiting if this code is smaller than to
@@ -441,14 +447,15 @@ public class AVLIndex implements ProductIndex {
         return result;
     }
 
-    //visits every node (stock isn't the sort key, so nothing can be skipped): O(n)
-    private void lowStockAux(BSTMap.Node w, int threshold, ArrayList<Product> result){
-        if (w == null) return;
-        lowStockAux(w.left, threshold, result);
-        if (w.value.getStock() < threshold){
+    //visits every node in the in-order traversal (stock isn't the sort key, so nothing can be skipped): O(n)
+    private void lowStockAux(BSTMap.Node w, int threshold, ArrayList<Product> result){ //threshold is exclusive (>threshold)
+        if (w == null) 
+            return;
+        lowStockAux(w.left, threshold, result); //move to the left subtree
+        if (w.value.getStock() < threshold){//check the currect node
             result.add(w.value);
         }
-        lowStockAux(w.right, threshold, result);
+        lowStockAux(w.right, threshold, result); // move to the right subtree
     }
 
     @Override
