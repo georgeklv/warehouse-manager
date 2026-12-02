@@ -142,7 +142,7 @@ public class Main{
         System.out.println ("  1. Hash Map");
         System.out.println ("  2. AVL Tree");
         System.out.println ("  3. Sorted Array");
-        System.out.println ("  4. Optimized Approach");
+        System.out.println ("  4. Optimized Approach (Hash Map + AVL Tree)");
         System.out.print ("> ");
         int dataStrChoice = s.nextInt();
 
@@ -151,8 +151,9 @@ public class Main{
             case 1: index = new HashMapIndex(); break;
             case 2: index = new AVLIndex(); break;
             case 3: index = new SortedArrayIndex(); break;
+            case 4: index = new OptimizedIndex(); break; //hashmap for lookups + avl for range
             default:
-                System.out.println ("Not built yet, using Hash Map.");
+                System.out.println ("Not an option, using Hash Map.");
                 index = new HashMapIndex();
         }
         System.out.println ();
