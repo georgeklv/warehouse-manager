@@ -187,15 +187,31 @@ public class Main{
 
         int option = -1;
         while (option != 0){
+
             System.out.println ();
             System.out.println ("--------------------- MENU ---------------------");
-            System.out.println ("  1. Look up a product");
-            System.out.println ("  2. Change stock");
-            System.out.println ("  3. Products in a code range");
-            System.out.println ("  4. Low stock report");
-            System.out.println ("  5. Delete a product");
-            System.out.println ("  6. Number of products");
-            System.out.println ("  0. Quit");
+
+            if (listChoice == 1){
+                
+                System.out.println ("  1. Look up a transaction");
+                System.out.println ("  2. Change quantity in a transaction");
+                System.out.println ("  3. Transactions in a code range");
+                System.out.println ("  4. Low stock report");
+                System.out.println ("  5. Delete a transaction");
+                System.out.println ("  6. Number of transactions");
+                System.out.println ("  0. Quit");
+            }
+
+            else if (listChoice == 2){
+                System.out.println ("  1. Look up a product");
+                System.out.println ("  2. Change stock");
+                System.out.println ("  3. Products in a code range");
+                System.out.println ("  4. Low stock report");
+                System.out.println ("  5. Delete a product");
+                System.out.println ("  6. Number of products");
+                System.out.println ("  0. Quit");
+            }
+
             System.out.print ("> ");
             option = s.nextInt();
             System.out.println ();
@@ -274,57 +290,10 @@ public class Main{
 
         public static void main (String[] args){
             Main m = new Main();
-            ArrayList<Transaction> rows = m.reader();
-            ArrayList<Product> convertToProduct = new ArrayList<>(); // new arrayList to convert all the transactions to products
-            ArrayList<Product> products = m.buildProducts(rows);
-            System.out.println("Loaded " + rows.size() + " rows, " + products.size() + " products");
-            
-            
-            //swap this one line to test another structure, e.g. new AVLIndex() or new SortedArrayIndex()
-            ProductIndex index = new HashMapIndex();
 
+            m.reader(); //fills the rows field, which mainMenu uses
             m.mainMenu(); //interactive menu
 
-
-          /* // new HashMapIndex();
-
-            //fill the index, then replay every row as a stock movement
-            for (Product p : products){
-                index.insert(p);
-            }
-
-            for (Transaction t : rows){
-                index.updateStock(t.getCode(), -t.getQuantity()); //sold 6 -> stock goes down 6, returned 6 -> up 6
-            }
-
-            //quick check: every structure must print exactly the same thing here
-            System.out.println("size: " + index.size());
-
-            Product found = index.get("85123A");
-            System.out.println("get 85123A: " + (found == null ? "not found" : found.toTable()));
-            System.out.println("get NOPE: " + index.get("NOPE")); //should print null
-
-            ArrayList<Product> inRange = index.range("22720", "22729");
-            System.out.println("range 22720-22729: " + inRange.size() + " products");
-            for (Product p : inRange){
-                System.out.println("  " + p.toTable());
-            }
-
-            ArrayList<Product> low = index.lowStock(5);
-            System.out.println("lowStock < 5: " + low.size() + " products, first 5:");
-            for (int i = 0; i < 5 && i < low.size(); i++){
-                System.out.println("  " + low.get(i).toTable()); 
-            }
-
-            System.out.println("delete 85123A: " + index.delete("85123A") + ", again: " + index.delete("85123A") + ", size now: " + index.size());
-
-
-            for (Transaction t : rows){ //convert the transactions to products for easy use
-                convertToProduct.add(new Product(t.getInvoiceNo() + "-" + t.getCode(), t.getDescription(), t.getQuantity()));
-                }
-            }
-
-            */ 
         }
 
 }
