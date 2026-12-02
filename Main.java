@@ -196,13 +196,13 @@ public class Main{
                 System.out.println ("  1. Look up a transaction");
                 System.out.println ("  2. Change quantity in a transaction");
                 System.out.println ("  3. Transactions in a code range");
-                System.out.println ("  4. Low stock report");
+                System.out.println ("  4. Low quantity report");
                 System.out.println ("  5. Delete a transaction");
                 System.out.println ("  6. Number of transactions");
                 System.out.println ("  0. Quit");
             }
 
-            else if (listChoice == 2){
+            else { //product log, same as the loading above (anything but 1)
                 System.out.println ("  1. Look up a product");
                 System.out.println ("  2. Change stock");
                 System.out.println ("  3. Products in a code range");
@@ -254,7 +254,7 @@ public class Main{
                     break;
 
                 case 4: //lowStock
-                    System.out.print("Show stock below: ");
+                    System.out.print(listChoice == 1 ? "Show quantity below: " : "Show stock below: ");
                     int threshold = s.nextInt();
                     start = System.nanoTime();
                     ArrayList<Product> low = index.lowStock(threshold);

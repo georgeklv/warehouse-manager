@@ -26,7 +26,7 @@ The app asks two questions, then shows a menu:
 
 1. **Which data:** `1` for the transaction log (528,341 invoice lines) or `2` for the product log (3,926 products with simulated stock).
 2. **Which structure:** `1` Hash Map, `2` AVL Tree, `3` Sorted Array, `4` Optimized (Hash Map + AVL Tree).
-3. **Menu:** look up, change stock, range, low stock report, delete, count. Every operation prints how long it took. `0` quits.
+3. **Menu:** look up, change stock (or quantity, for the transaction log), range, low stock (or low quantity) report, delete, count. Every operation prints how long it took. `0` quits.
 
 ### Sample session (transaction log, AVL tree)
 
@@ -45,7 +45,7 @@ Inserted 528341 lines in 196.181 ms
 
 --------------------- MENU ---------------------
   ...
-  3. Products in a code range
+  3. Transactions in a code range
   ...
 > 3
 
@@ -62,7 +62,7 @@ Exact times depend on your machine.
 
 ### Codes to try
 
-| Data | Look up / change / delete | Range (from, to) | Low stock below |
+| Data | Look up / change / delete | Range (from, to) | Low stock / quantity below |
 |---|---|---|---|
 | Transaction log | `536365-85123A` | `536365-` to `536365-Z` (one whole invoice) | `-1000` |
 | Product log | `85123A` | `22720` to `22729` | `5` |
