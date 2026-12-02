@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 
 //avl tree index, sorted by stock code
-//BSTMap and AVLTreeMap below are person b's program 1 classes, changed from int keys/values
+//BSTMap and AVLTreeMap below are ansh's program 1 classes, changed from int keys/values
 //to String keys (stock codes) and Product values. print helpers were removed.
 //AVLIndex at the bottom wraps the tree, the same way HashMapIndex wraps java.util.HashMap
 
