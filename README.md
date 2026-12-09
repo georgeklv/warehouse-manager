@@ -91,6 +91,7 @@ Close other heavy programs first, since they slow down the timings.
 | `OptimizedIndex.java` | Hash map for lookups + AVL tree for range queries |
 | `Product.java`, `Transaction.java` | One product, and one row of the CSV |
 | `data/online_retail.csv` | The dataset |
+|'report.pdf' | The Final Project Report for CIS 350 |
 
 ## Data
 
