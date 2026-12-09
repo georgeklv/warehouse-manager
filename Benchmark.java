@@ -26,7 +26,6 @@ public class Benchmark{
                 items.add(new Product(key, t.getDescription(), t.getQuantity()));
             }
         }
-
         Collections.shuffle(items, new Random(42)); //fixed seed, so every run uses the same order
         return items;
     }
